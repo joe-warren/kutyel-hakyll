@@ -113,6 +113,9 @@ main = hakyllWith config $ do
       posts <- recentFirst =<< loadAll tagPattern
       let ctx =
             constField "title" title
+              <> constField "desc" title
+              <> constField "siteName" mySiteName
+              <> constField "root" mySiteRoot
               <> listField "posts" (postCtxWithTags tags) (pure posts)
               <> defaultContext
 
